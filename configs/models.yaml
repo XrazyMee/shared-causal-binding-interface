@@ -1,0 +1,92 @@
+core_models:
+  - name: olmo3-7b
+    hf_id: allenai/Olmo-3-1025-7B
+    family: olmo3
+    paradigm: dense_transformer
+    dtype: bfloat16
+  - name: ministral3-8b
+    hf_id: mistralai/Ministral-3-8B-Base-2512
+    family: ministral3
+    paradigm: dense_transformer
+    dtype: bfloat16
+  - name: qwen3-8b
+    hf_id: Qwen/Qwen3-8B-Base
+    family: qwen3
+    paradigm: dense_transformer
+    dtype: bfloat16
+  - name: qwen35-9b
+    hf_id: Qwen/Qwen3.5-9B-Base
+    family: qwen3_5
+    paradigm: hybrid_deltanet_attention
+    dtype: bfloat16
+  - name: gemma4-12b
+    hf_id: google/gemma-4-12B
+    family: gemma4
+    paradigm: dense_transformer
+    dtype: bfloat16
+
+cross_scale_models:
+  - name: qwen3-1.7b
+    hf_id: Qwen/Qwen3-1.7B-Base
+    family: qwen3
+    paradigm: dense_transformer
+    dtype: bfloat16
+  - name: qwen3-4b
+    hf_id: Qwen/Qwen3-4B-Base
+    family: qwen3
+    paradigm: dense_transformer
+    dtype: bfloat16
+  - name: qwen3-8b
+    hf_id: Qwen/Qwen3-8B-Base
+    family: qwen3
+    paradigm: dense_transformer
+    dtype: bfloat16
+  - name: qwen3-14b
+    hf_id: Qwen/Qwen3-14B-Base
+    family: qwen3
+    paradigm: dense_transformer
+    dtype: bfloat16
+
+cross_paradigm_models:
+  - name: falcon3-mamba-7b
+    hf_id: tiiuae/Falcon3-Mamba-7B-Instruct
+    family: falcon_mamba
+    paradigm: ssm_mamba
+    dtype: bfloat16
+  - name: rwkv7-7.2b
+    hf_id: fla-hub/rwkv7-7.2B-g0a
+    family: rwkv7
+    paradigm: linear_rnn_rwkv7
+    dtype: bfloat16
+  - name: llada-1.5
+    hf_id: GSAI-ML/LLaDA-1.5
+    family: llada
+    paradigm: masked_diffusion_dlm
+    dtype: bfloat16
+    mask_token_id: 126336
+
+post_training_lineages:
+  olmo3:
+    - name: olmo3-7b-base
+      hf_id: allenai/Olmo-3-1025-7B
+    - name: olmo3-7b-instruct
+      hf_id: allenai/Olmo-3-7B-Instruct
+    - name: olmo3-7b-think
+      hf_id: allenai/Olmo-3-7B-Think
+  ministral3:
+    - name: ministral3-8b-base
+      hf_id: mistralai/Ministral-3-8B-Base-2512
+    - name: ministral3-8b-instruct
+      hf_id: mistralai/Ministral-3-8B-Instruct-2512-BF16
+    - name: ministral3-8b-reasoning
+      hf_id: mistralai/Ministral-3-8B-Reasoning-2512
+  qwen3:
+    - name: qwen3-8b-base
+      hf_id: Qwen/Qwen3-8B-Base
+    - name: qwen3-8b-instruct
+      hf_id: Qwen/Qwen3-8B
+  qwen35:
+    - name: qwen35-9b-base
+      hf_id: Qwen/Qwen3.5-9B-Base
+    - name: qwen35-9b-instruct
+      hf_id: Qwen/Qwen3.5-9B

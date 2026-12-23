@@ -1,0 +1,33 @@
+seed: 42
+batch_size: 16
+cache_dir: cache
+output_dir: outputs
+
+data:
+  anchors:
+    role_contrast_3slot: data/anchors/role_contrast_3slot.jsonl
+    role_contrast_4slot: data/anchors/role_contrast_4slot.jsonl
+    entity_anchors: data/anchors/entity_anchors.jsonl
+    ikey_entity_pool: data/anchors/ikey_entity_pool_8k.jsonl
+  calibration:
+    val_bind: data/calibration/val_bind.jsonl
+  benchmarks:
+    basic: data/benchmarks/basic.jsonl
+    shuffled_order: data/benchmarks/shuffled_order.jsonl
+    multi_token: data/benchmarks/multi_token.jsonl
+    natural_context: data/benchmarks/natural_context.jsonl
+
+alignment:
+  default_window_frac: [0.20, 0.50]
+  subspace_rank_geometry: 32
+  semantic_erasure_rank: 128
+  calibration_gain_grid: [4.0, 6.0, 8.0]
+  calibration_untouched_min: 0.95
+  calibration_valid_min: 0.95
+
+evaluation:
+  site_mode: context_attr_only
+  layer_scale_mode: scaled
+  max_new_tokens: 8
+  bootstrap_resamples: 2000
+  alpha_significance: 0.01

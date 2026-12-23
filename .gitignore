@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+.venv*/
+venv/
+
+# Large model caches and run outputs
+/cache/
+/models_cache/
+/outputs/
+*.safetensors
+*.npy
+*.pt
+*.ckpt
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
